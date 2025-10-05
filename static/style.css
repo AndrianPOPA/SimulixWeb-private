@@ -1,0 +1,387 @@
+body { 
+    margin: 0; 
+    font-family: Arial, sans-serif; 
+    background-color: #1e1e1e;
+}
+
+.container {
+    display: flex;
+    height: 100vh;
+    flex-direction: column;
+}
+
+.main-content {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+}
+
+.editor-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    border-right: 2px solid #333;
+    min-width: 300px;
+    position: relative;
+}
+
+.output-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: #252526;
+    min-width: 300px;
+}
+
+.panel-header {
+    background-color: #2d2d30;
+    color: #cccccc;
+    padding: 10px 15px;
+    font-size: 14px;
+    font-weight: bold;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.tabs-container {
+    background-color: #2d2d30;
+    border-bottom: 1px solid #333;
+    display: flex;
+    align-items: center;
+    min-height: 35px;
+    overflow-x: auto;
+    overflow-y: visible;
+    scrollbar-width: thin;
+    position: relative;
+}
+
+.tab {
+    background-color: #3c3c3c;
+    color: #cccccc;
+    padding: 8px 15px;
+    border: none;
+    border-right: 1px solid #555;
+    cursor: pointer;
+    font-size: 13px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    position: relative;
+    min-width: 120px;
+    max-width: 200px;
+}
+
+.tab.active {
+    background-color: #1e1e1e;
+    color: #ffffff;
+}
+
+.tab:hover {
+    background-color: #505050;
+}
+
+.tab.active:hover {
+    background-color: #1e1e1e;
+}
+
+.tab-name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.tab-menu {
+    color: #999;
+    cursor: pointer;
+    padding: 2px 4px;
+    border-radius: 3px;
+    font-size: 16px;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.tab-menu:hover {
+    background-color: #666;
+    color: #fff;
+}
+
+.dropdown-menu {
+    position: fixed;
+    background-color: #3c3c3c;
+    border: 1px solid #555;
+    border-radius: 4px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+    z-index: 1000;
+    min-width: 120px;
+    display: none;
+}
+
+.dropdown-menu.show {
+    display: block;
+}
+
+.dropdown-item {
+    padding: 8px 12px;
+    color: #cccccc;
+    cursor: pointer;
+    font-size: 13px;
+    border-bottom: 1px solid #555;
+}
+
+.dropdown-item:last-child {
+    border-bottom: none;
+}
+
+.dropdown-item:hover {
+    background-color: #505050;
+}
+
+.dropdown-item.danger:hover {
+    background-color: #8b2635;
+    color: #fff;
+}
+
+.new-tab-btn {
+    background-color: #2d2d30;
+    color: #cccccc;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+    border-radius: 3px;
+    margin-left: 5px;
+    flex-shrink: 0;
+}
+
+.new-tab-btn:hover {
+    background-color: #505050;
+}
+
+.editor-container {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+}
+
+.output-container {
+    flex: 1;
+    padding: 15px;
+    color: #cccccc;
+    font-family: 'Courier New', monospace;
+    overflow-y: auto;
+    white-space: pre-wrap;
+}
+
+.run-button {
+    background-color: #0e639c;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-size: 14px;
+}
+
+.run-button:hover {
+    background-color: #1177bb;
+}
+
+.run-button:disabled {
+    background-color: #555;
+    cursor: not-allowed;
+}
+
+.loading {
+    color: #ffa500;
+}
+
+.error {
+    color: #f48771;
+}
+
+.success {
+    color: #4ec9b0;
+}
+
+.file-name-input {
+    background-color: #3c3c3c;
+    color: #fff;
+    border: 1px solid #555;
+    padding: 8px 12px;
+    border-radius: 4px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.file-name-input:focus {
+    outline: none;
+    border-color: #0e639c;
+    box-shadow: 0 0 0 2px rgba(14, 99, 156, 0.2);
+}
+
+.file-count {
+    color: #999;
+    font-size: 12px;
+    margin-left: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0,0,0,0.7);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.modal-content {
+    background-color: #2d2d30;
+    padding: 0;
+    border-radius: 8px;
+    border: 1px solid #555;
+    min-width: 400px;
+    max-width: 90vw;
+    color: #cccccc;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+}
+
+.modal-header {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 20px 20px 15px 20px;
+    border-bottom: 1px solid #555;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.input-label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #cccccc;
+}
+
+.modal-buttons {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    padding: 15px 20px 20px 20px;
+    border-top: 1px solid #555;
+    background-color: #252526;
+    border-radius: 0 0 8px 8px;
+}
+
+.btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.btn-primary {
+    background-color: #0e639c;
+    color: white;
+}
+
+.btn-primary:hover {
+    background-color: #1177bb;
+}
+
+.btn-secondary {
+    background-color: #555;
+    color: #cccccc;
+}
+
+.btn-secondary:hover {
+    background-color: #666;
+}
+
+.btn-danger {
+    background-color: #8b2635;
+    color: white;
+}
+
+.btn-danger:hover {
+    background-color: #a12d42;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-content {
+        flex-direction: column;
+    }
+    
+    .editor-panel {
+        border-right: none;
+        border-bottom: 2px solid #333;
+        min-height: 50vh;
+    }
+    
+    .output-panel {
+        min-height: 50vh;
+    }
+    
+    .panel-header {
+        padding: 8px 10px;
+        font-size: 12px;
+    }
+    
+    .run-button {
+        padding: 6px 12px;
+        font-size: 12px;
+    }
+    
+    .tab {
+        padding: 6px 10px;
+        font-size: 12px;
+        min-width: 100px;
+        max-width: 150px;
+    }
+    
+    .output-container {
+        padding: 10px;
+        font-size: 12px;
+    }
+    
+    .modal-content {
+        min-width: 300px;
+        margin: 20px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tabs-container {
+        overflow-x: scroll;
+    }
+    
+    .panel-header {
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+    
+    .file-count {
+        order: 3;
+        width: 100%;
+        margin-left: 0;
+        margin-top: 5px;
+    }
+}

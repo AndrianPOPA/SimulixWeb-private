@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>SimuliX Code Editor - Multi-File</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="main-content">
+            <!-- Left Panel - Editor -->
+            <div class="editor-panel">
+                <div class="panel-header">
+                    SimuliX Code Editor
+                    <button id="runButton" class="run-button">▶ RUN</button>
+                    <span id="fileCount" class="file-count">1 file</span>
+                </div>
+                
+                <!-- Tabs -->
+                <div class="tabs-container">
+                    <div class="tab active" data-file-id="0">
+                        <span class="tab-name">main.smlx</span>
+                        <span class="tab-menu" data-file-id="0">⋯</span>
+                        <div class="dropdown-menu" id="menu-0">
+                            <div class="dropdown-item" onclick="renameFile(0)">Rename</div>
+                            <div class="dropdown-item danger" onclick="closeTab(0)">Delete</div>
+                        </div>
+                    </div>
+                    <button class="new-tab-btn" onclick="createNewTab()" title="New file">+</button>
+                </div>
+                
+                <div id="editor" class="editor-container"></div>
+            </div>
+            
+            <!-- Right Panel - Output -->
+            <div class="output-panel">
+                <div class="panel-header">Output</div>
+                <div id="output" class="output-container">Press RUN to compile and execute your code.</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rename Modal -->
+    <div id="renameModal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">Rename File</div>
+            <input type="text" id="newFileName" class="file-name-input" placeholder="Enter file name">
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="closeRenameModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="confirmRename()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
