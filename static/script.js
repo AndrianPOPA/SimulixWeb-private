@@ -8,7 +8,7 @@ let currentRenameFileId = null;
 files[0] = {
     name: 'main.smlx',
     content: `var i,n: Integer
-var S0, Snew: real
+var S0, Snew: Real
 var H: heston(S, t, V, a, b, c, d, rho)
 read(S0)
 for i = 1, 100
@@ -17,16 +17,16 @@ end for
 write(S0)`
 };
 
-require.config({ 
-    paths: { 
-        'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs' 
+require.config({
+    paths: {
+        'vs': 'https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs'
     }
 });
 
 require(['vs/editor/editor.main'], function() {
     // Register custom language
     monaco.languages.register({ id: 'customlang' });
-    
+
     // Define tokenizer for your language
     monaco.languages.setMonarchTokensProvider('customlang', {
         tokenizer: {
@@ -34,47 +34,47 @@ require(['vs/editor/editor.main'], function() {
                 // Comments
                 [/\/\/.*$/, 'comment'],
                 [/\/\*/, 'comment', '@comment'],
-    
+
                 // Keywords
-                [/\b(var|Integer|real|read|write|for|end|if|then|else|while|do|function|procedure|begin|return)\b/, 'keyword'],
-    
+                [/\b(var|Integer|Real|read|write|for|end|if|then|else|while|do|function|def|model|begin|return)\b/, 'keyword'],
+
                 // Special types
                 [/\b(heston)\b/, 'type'],
-    
+
                 // Numbers
                 [/\d*\.\d+([eE][\-+]?\d+)?/, 'number.float'],
                 [/\d+/, 'number'],
-    
+
                 // Strings
                 [/"([^"\\]|\\.)*$/, 'string.invalid'],
-                [/"/, 'string', '@string'],  
-    
+                [/"/, 'string', '@string'],
+
                 // Identifiers
                 [/[a-zA-Z_]\w*/, 'identifier'],
-    
+
                 // Operators
                 [/[=<>!]=?/, 'operator'],
                 [/[+\-*/]/, 'operator'],
-    
+
                 // Delimiters
                 [/[{}()\[\]]/, '@brackets'],
                 [/[;,.]/, 'delimiter'],
                 [/:/, 'delimiter.colon'],
             ],
-    
+
             comment: [
                 [/[^\/*]+/, 'comment'],
                 [/\*\//, 'comment', '@pop'],
                 [/[\/*]/, 'comment']
             ],
-    
+
             string: [
                 [/[^\\"]+/, 'string'],
                 [/"/, 'string', '@pop']
             ],
         }
     });
-    
+
     // Configure autocomplete
     monaco.languages.registerCompletionItemProvider('customlang', {
         provideCompletionItems: function(model, position) {
@@ -92,9 +92,9 @@ require(['vs/editor/editor.main'], function() {
                     documentation: 'Integer data type'
                 },
                 {
-                    label: 'real',
+                    label: 'Real',
                     kind: monaco.languages.CompletionItemKind.TypeParameter,
-                    insertText: 'real',
+                    insertText: 'Real',
                     documentation: 'Real number data type'
                 },
                 {
@@ -126,11 +126,11 @@ require(['vs/editor/editor.main'], function() {
                     documentation: 'Heston model for options'
                 }
             ];
-            
+
             return { suggestions: suggestions };
         }
     });
-    
+
     // Configure theme for your language
     monaco.editor.defineTheme('customTheme', {
         base: 'vs-dark',
@@ -149,7 +149,7 @@ require(['vs/editor/editor.main'], function() {
         ],
         colors: {}
     });
-    
+
     // Create Monaco editor with custom language
     editor = monaco.editor.create(document.getElementById('editor'), {
         value: files[activeFileId].content,
@@ -165,7 +165,7 @@ require(['vs/editor/editor.main'], function() {
             showSnippets: true,
         }
     });
-    
+
     // Auto-save content when it changes
     editor.onDidChangeModelContent(() => {
         files[activeFileId].content = editor.getValue();
@@ -175,25 +175,25 @@ require(['vs/editor/editor.main'], function() {
 function createNewTab() {
     const fileName = `file${nextFileId}.smlx`;
     const fileId = nextFileId++;
-    
+
     // Save current file content
     files[activeFileId].content = editor.getValue();
-    
+
     // Create new file
     files[fileId] = {
         name: fileName,
         content: `// New file ${fileName}
 var x: Integer
-var y: real
+var y: Real
 
 read(x)
 write(x)`
     };
-    
+
     // Create tab
     const tabsContainer = document.querySelector('.tabs-container');
     const newTabBtn = tabsContainer.querySelector('.new-tab-btn');
-    
+
     const tab = document.createElement('div');
     tab.className = 'tab';
     tab.setAttribute('data-file-id', fileId);
@@ -205,9 +205,9 @@ write(x)`
             <div class="dropdown-item danger" onclick="closeTab(${fileId})">Delete</div>
         </div>
     `;
-    
+
     tabsContainer.insertBefore(tab, newTabBtn);
-    
+
     // Activate new tab
     switchToTab(fileId);
     updateFileCount();
@@ -218,23 +218,23 @@ function switchToTab(fileId) {
     if (editor && files[activeFileId]) {
         files[activeFileId].content = editor.getValue();
     }
-    
+
     // Change active tab visually
     document.querySelectorAll('.tab').forEach(tab => {
         tab.classList.remove('active');
     });
-    
+
     const targetTab = document.querySelector(`[data-file-id="${fileId}"]`);
     if (targetTab) {
         targetTab.classList.add('active');
     }
-    
+
     // Change editor content
     activeFileId = fileId;
     if (editor) {
         editor.setValue(files[fileId].content);
     }
-    
+
     // Close all open menus
     hideAllMenus();
 }
@@ -242,18 +242,18 @@ function switchToTab(fileId) {
 function showTabMenu(event, fileId) {
     console.log('showTabMenu called for fileId:', fileId);
     hideAllMenus();
-    
+
     const menu = document.getElementById(`menu-${fileId}`);
     const tabMenu = event.target;
-    
+
     if (menu && tabMenu) {
         // Get the position of the tab menu button
         const rect = tabMenu.getBoundingClientRect();
-        
+
         // Position the menu below and to the right of the button
         menu.style.left = rect.left + 'px';
         menu.style.top = (rect.bottom + 2) + 'px';
-        
+
         menu.classList.add('show');
     }
 }
@@ -296,34 +296,34 @@ function confirmRename() {
 
 function closeTab(fileId) {
     hideAllMenus();
-    
+
     // Don't allow closing the main.smlx file (file ID 0)
     if (fileId == 0) {
         alert('Cannot delete the main.smlx file!');
         return;
     }
-    
+
     // Don't allow closing the last file
     if (Object.keys(files).length <= 1) {
         alert('Cannot close the last file!');
         return;
     }
-    
+
     // Delete file
     delete files[fileId];
-    
+
     // Remove tab
     const tabElement = document.querySelector(`[data-file-id="${fileId}"]`);
     if (tabElement) {
         tabElement.remove();
     }
-    
+
     // If it was the active tab, activate the first available one
     if (fileId == activeFileId) {
         const firstFileId = Object.keys(files)[0];
         switchToTab(parseInt(firstFileId));
     }
-    
+
     updateFileCount();
 }
 
@@ -374,28 +374,28 @@ document.addEventListener('keydown', function(e) {
 async function runCode() {
     const runButton = document.getElementById('runButton');
     const output = document.getElementById('output');
-    
+
     // Save current file content
     files[activeFileId].content = editor.getValue();
-    
+
     // Check if files exist
     if (Object.keys(files).length === 0) {
         output.innerHTML = '<span class="error">No files available!</span>';
         return;
     }
-    
+
     // Disable button and show loading
     runButton.disabled = true;
     runButton.textContent = '⏳ Compiling...';
     output.innerHTML = '<span class="loading">Sending all files to the server...</span>';
-    
+
     try {
         // Prepare all files for server
         const allFiles = {};
         for (const [fileId, file] of Object.entries(files)) {
             allFiles[file.name] = file.content;
         }
-        
+
         // Send all files to Flask server
         const response = await fetch('/run-code', {
             method: 'POST',
@@ -404,21 +404,21 @@ async function runCode() {
             },
             body: JSON.stringify({ files: allFiles })
         });
-        
+
         if (!response.ok) {
             throw new Error(`Server error: ${response.status}`);
         }
-        
+
         // Read response as text (output.txt file content)
         const outputText = await response.text();
-        
+
         // Display file content in output panel
         output.innerHTML = `<span class="success">✓ Successfully compiled (${Object.keys(allFiles).length} files processed):</span>\n\n${outputText}`;
-        
+
     } catch (error) {
         output.innerHTML = `<span class="error">✗ Error communicating with server:</span>\n\n${error.message}`;
     }
-    
+
     // Re-enable button
     runButton.disabled = false;
     runButton.textContent = '▶ RUN';
@@ -438,7 +438,7 @@ document.addEventListener('keydown', function(e) {
 // Shortcut Ctrl+N for new file
 document.addEventListener('keydown', function(e) {
     if ((e.ctrlKey || e.metaKey) && e.key === 'n') {
-        e.preventDefault(); 
+        e.preventDefault();
         createNewTab();
     }
 });
